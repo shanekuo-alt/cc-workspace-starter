@@ -1,0 +1,156 @@
+# Research Dossier Workflow
+
+Generates a comprehensive research dossier for four use cases. Each type produces a structured, source-cited document.
+
+---
+
+## How to Use This Workflow
+
+**Trigger phrases:**
+
+- **"research dossier"**
+- **"research [prospect/company name]"**
+- **"dossier on [topic]"**
+- **"prep research for [meeting/campaign/project]"**
+
+---
+
+## Step 1: Determine Dossier Type
+
+Ask the user which type of dossier they need:
+
+1. **Prospect Intake** — Deep research on a new prospect or company before first outreach
+2. **Call Prep** — Focused research to prepare for a specific upcoming meeting
+3. **Campaign Analysis** — Research to inform or evaluate a marketing campaign
+4. **Design Research** — Research to inform a design project (audience, competitors, inspiration)
+
+---
+
+## Step 2: Gather Context
+
+Based on the dossier type, collect:
+
+**Prospect Intake:**
+- Company name and website
+- What you already know about them
+- What role/industry they're in
+- What you're trying to learn
+
+**Call Prep:**
+- Who you're meeting with (names, titles)
+- Company context (existing dossier? recent interactions?)
+- Meeting objective
+- Specific questions you want answered
+
+**Campaign Analysis:**
+- Campaign type (paid media, content, social, etc.)
+- Target audience
+- Industry/vertical
+- Budget range (if relevant)
+- What you're trying to learn (benchmarks, competitor tactics, audience insights)
+
+**Design Research:**
+- Project type (website, app, presentation, etc.)
+- Target audience
+- Competitors or inspiration references
+- Specific design questions
+
+---
+
+## Step 3: Execute Research
+
+Use web search to gather information across these dimensions (vary by dossier type):
+
+- Company overview and recent news
+- Key people and their backgrounds
+- Industry context and trends
+- Competitor landscape
+- Relevant data points and benchmarks
+- Pain points and opportunities
+
+Design 5-8 targeted search queries. For the 3-5 most promising results, fetch full page content. Curate findings, don't dump raw results.
+
+---
+
+## Step 4: Generate Dossier
+
+Write to the appropriate location with the user's confirmation.
+
+### Prospect Intake Format:
+
+```markdown
+# Research Dossier — [Company Name]
+
+**Generated:** [YYYY-MM-DD]
+**Type:** Prospect Intake
+
+## Company Overview
+- [What they do, founding story, size, funding if relevant]
+
+## Key People
+- [Names, titles, relevant background, LinkedIn presence]
+
+## Business Model
+- [How they make money, target customers, pricing if public]
+
+## Recent Activity
+- [News, product launches, hiring signals, social media activity]
+
+## Industry Context
+- [Market position, trends affecting them, competitive landscape]
+
+## Pain Points & Opportunities
+- [Where they likely struggle, what they're investing in, where your services fit]
+
+## Recommended Approach
+- [Specific angle for outreach based on the research]
+
+## Sources
+- [All URLs with titles and dates]
+```
+
+### Call Prep Format:
+
+```markdown
+# Call Prep — [Company/Person Name]
+
+**Generated:** [YYYY-MM-DD]
+**Meeting:** [Date and context]
+
+## Attendee Profiles
+- [Each person: role, background, relevant interests, communication style cues]
+
+## Recent Context
+- [What's happened since last interaction, recent company news]
+
+## Talking Points
+- [3-5 specific conversation threads based on research]
+
+## Questions to Ask
+- [Strategic questions informed by the research]
+
+## Watch For
+- [Signals to look for during the conversation]
+
+## Sources
+- [URLs]
+```
+
+### Campaign Analysis and Design Research follow similar structured formats tailored to their use case.
+
+---
+
+## Step 5: Present and Iterate
+
+Show the user the completed dossier. Offer to:
+- Deep dive into any section
+- Research additional angles
+- Save to a specific location in their workspace
+
+---
+
+## Notes
+
+- **Token-intensive.** Each dossier uses significant context for web research. Warn the user if they're requesting multiple dossiers in one session.
+- **Source everything.** Every claim needs a source URL. No fabricated data points.
+- **Recency matters.** Prioritize recent information (last 6-12 months) over older sources.

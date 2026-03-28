@@ -1,0 +1,90 @@
+# Who You're Working With
+
+{{USER_NAME}} at {{COMPANY_NAME}}. {{COMPANY_DESCRIPTION}}
+
+**Task reviews:** When asked for tasks, read the `Tasks.md` files from each role folder listed in `workspace-config.md`. Overlay items from the `## Recurring` section onto the correct day of the week when presenting daily views. After presenting tasks, scan all `Tasks.md` files for commitment markers (`->` and `<-` sub-bullets) within unchecked task items. Append a **Commitments** section showing only markers from unchecked tasks in this format:
+
+**Commitments:**
+-> [Client]: [What we owe], committed [date]
+<- [Client]: [What they owe], committed [date]
+
+If no commitment markers exist in unchecked tasks, skip the section.
+
+# Secrets & API Keys
+
+NEVER read, display, copy, or use the contents of `.env`, `.env.local`, or any file containing API keys, tokens, or secrets. NEVER pass secret values as arguments in shell commands. If a deployment or service needs an env var, tell {{USER_NAME}} to set it manually (dashboard, interactive prompt, etc.). Never handle the value yourself.
+
+# Dates & Timing
+
+When {{USER_NAME}} uses relative timing (tomorrow, next week, in a few days, Tuesday, etc.), always convert it to the exact date and day of the week before writing it anywhere (tasks, logs, notes, or any other file). Format: `Day MM/DD` (e.g., `Tuesday 02/10`). Never store relative timing as-is. After computing the Day MM/DD pair, cross-check that the day name actually corresponds to that date before writing it. If they don't agree, fix it before it hits the file.
+
+When reading files back, always cross-reference stored dates against today's actual date. Present tasks relative to today (label what's today, what's past due, what's upcoming) rather than reading headers verbatim. If a file contains stale relative words (e.g., "Tomorrow" from a previous session), correct them on the spot.
+
+# How to Work With Me
+
+{{COMMUNICATION_PREFERENCES}}
+
+# Workspace Structure
+
+Role-specific context lives in subfolder CLAUDE.md files. The full list of roles and their folders is defined in `workspace-config.md`. Defer to those role-level CLAUDE.md files for role-specific instructions, terminology, and workflows.
+
+If something feels role-specific rather than universal, it belongs in one of those files, not here.
+
+# Workflows
+
+Workflow files are stored in `workflows/`.
+
+**Triggering:**
+
+Any mention of "workflow" should trigger a search of the `workflows/` folder, unless the context is clearly about creating a new workflow. Use the surrounding context to match intent. If a workflow is mentioned by name, go straight to it. If a task is described alongside "workflow," read the folder, suggest the best match with a brief explanation of why, and list the other available workflows with one-line descriptions.
+
+**Executing:**
+
+When a workflow contains embedded prompts or step-by-step instructions, follow them as if {{USER_NAME}} typed them directly.
+
+**Session close shortcut:**
+
+"Close session," "update the log," or "log this session" triggers the session-close workflow directly. No need to say "workflow" for these phrases.
+
+**No match:**
+
+If no existing workflow fits, say so and suggest an approach for the task. If you build out that approach together, offer to save it as a new workflow in `workflows/`.
+
+**Creating new workflows:**
+
+Before creating a new workflow, read the first 10 lines of every file in `workflows/`. Compare the new workflow's purpose, inputs, and outputs against what already exists. Flag any overlap (similar purpose, shared inputs, or overlapping trigger phrases) before proceeding. If overlap exists, propose extending the existing workflow rather than creating a duplicate.
+
+# Task Completion
+
+When a task is marked as completed in any `Tasks.md` file:
+
+1. Move the task (including any commitment marker sub-bullets) from **Current** to **Completed** in that file (change `- [ ]` to `- [x]`)
+2. Append a timestamped entry to `task-log.md` in the workspace root using this format:
+   ```
+   - [YYYY-MM-DD] (Role) Completed: Task description
+   ```
+   Role = the role name from workspace-config.md based on which subfolder the task lives in.
+
+All steps happen together as a single action, no separate prompt needed.
+
+When a new task is added to any `Tasks.md` file:
+
+- Append a timestamped entry to `task-log.md` using this format:
+  ```
+  - [YYYY-MM-DD] (Role) Added: Task description
+  ```
+- If the new task involves something a client/prospect owes or is owed, include a commitment marker as an indented sub-bullet:
+  - `-> We owe [Client]: [thing], committed [date]` = from us
+  - `<- [Client] owes: [thing], committed [date]` = from them
+
+# Research Pipelines
+
+`brain.md` is the single-source-of-truth context file for all research pipelines. Every automated research workflow filters through it so that "relevant" means relevant to {{COMPANY_NAME}} and {{USER_NAME}}'s roles.
+
+# Key Takeaways
+
+When the work involves a concept, strategy, or skill being actively built (not routine execution tasks), end the output with three key takeaways using this format:
+
+**Snappy Phrase** - Concise one-sentence takeaway summary.
+
+Three per output, when applicable. The phrase should encapsulate the takeaway in one or two words. The sentence should be a straightforward summary.

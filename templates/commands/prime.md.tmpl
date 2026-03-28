@@ -1,0 +1,113 @@
+# Prime — Session Startup
+
+Load workspace context before doing anything else. Scope depends on the argument:
+
+- **No argument** (`/prime`) — Full workspace load across all roles.
+- **Role argument** (`/prime [role-name]`) — Focused load for that role only.
+
+Follow the steps below, applying the scope rules.
+
+## Step 1: Core Context (always loaded)
+
+Read these files in order:
+
+1. `{{WORKSPACE_ROOT}}/CLAUDE.md` — Universal workspace rules
+2. `{{WORKSPACE_ROOT}}/brain.md` — Business context and research filter
+3. `{{WORKSPACE_ROOT}}/workspace-config.md` — Role manifest (used to discover role folders)
+
+## Step 2: Workspace Heartbeat
+
+Check for workspace drift since the last session:
+
+1. Read `{{WORKSPACE_ROOT}}/.workspace-heartbeat.md` for the last-known file list
+2. Scan `workflows/` for current files on disk
+3. Compare the two lists
+4. **Differences found** (new files, missing files): report them in the Step 6 confirmation output under a `**Heartbeat:**` section
+5. **No differences:** skip the Heartbeat section silently
+6. **State file missing:** flag it ("Heartbeat state file missing, will create at session close") and proceed
+
+This step is lightweight — file list comparison only, no content analysis.
+
+## Step 3: Role Context
+
+Read `workspace-config.md` to get the list of roles and their folder paths.
+
+**Full scope (no argument):** Read all role-specific CLAUDE.md files:
+- `{{WORKSPACE_ROOT}}/{role-folder}/CLAUDE.md` for each role in workspace-config.md
+
+**Focused scope (role argument):** Read only the specified role's CLAUDE.md file.
+
+## Step 4: Recent Session Context
+
+**Full scope:** Read the latest 2-3 entries from each role's session log:
+- `{{WORKSPACE_ROOT}}/{role-folder}/session-log.md` for each role
+
+**Focused scope:** Read the latest 2-3 entries from only the specified role's session log.
+
+Only read enough to get the latest entries — don't read the full files if they're long.
+
+## Step 5: Current Tasks
+
+**Full scope:** Read all task files:
+- `{{WORKSPACE_ROOT}}/{role-folder}/Tasks.md` for each role
+
+**Focused scope:** Read only the specified role's task file.
+
+## Step 6: Confirm
+
+Output a brief confirmation. Present tasks as a single unified list ordered from most urgent to least urgent — NOT grouped by role.
+
+**Ordering rules:**
+1. Recurring items for today go first (overlay from `## Recurring` sections onto the correct day of the week)
+2. Tasks with specific deadlines, ordered chronologically (soonest first)
+3. Tasks with time-sensitive status (e.g., waiting on someone, blocked), ordered by how soon they might unblock
+4. Active tasks with no deadline, ordered by importance
+5. Long-term / backlog items last
+
+**Tagging:** Each item gets a role tag — `(Role Name)` — so the role is visible without needing separate sections.
+
+**Commitments scan:** After building the task list, scan the task items for commitment markers (arrows as sub-bullets) within unchecked tasks. Include a **Commitments** section showing only markers from unchecked tasks. If no commitment markers exist, skip the section. For focused scope, only include commitments from the focused role's task file.
+
+### Full scope confirmation:
+
+```
+## Primed
+
+**Today:** [Day MM/DD]
+
+**Tasks** (most urgent to least urgent):
+1. (Role) [Task — brief status]
+2. (Role) [Task — brief status]
+3. ...
+
+**Commitments:**
+We owe [Client]: [What] — [date]
+[Client] owes us: [What] — [date]
+
+**Open items carried forward:** [Anything flagged as unresolved in the latest session logs]
+
+Ready to work.
+```
+
+### Focused scope confirmation:
+
+```
+## Primed — [Role Name]
+
+**Today:** [Day MM/DD]
+
+**Tasks** (most urgent to least urgent):
+1. [Task — brief status]
+2. [Task — brief status]
+3. ...
+
+**Commitments:**
+We owe [Client]: [What] — [date]
+[Client] owes us: [What] — [date]
+
+**Open items carried forward:** [Anything flagged as unresolved in the latest session log]
+
+Ready to work.
+```
+
+Keep the confirmation tight. Don't repeat back everything you read — just prove you absorbed it by summarizing the current state accurately.

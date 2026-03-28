@@ -1,0 +1,140 @@
+# Session Close Workflow
+
+A structured end-of-session ritual that captures what happened during a working session into the workspace session log.
+
+---
+
+## How to Use This Workflow
+
+**Trigger:** At the end of any working session, say one of these:
+
+- **"Close session"**
+- **"Update the log"**
+- **"Log this session"**
+
+Claude will handle the rest. You don't need to summarize anything yourself — Claude already has full context from the session.
+
+---
+
+## Step 1: Identify the Workspace
+
+**Who:** Claude
+
+Read `workspace-config.md` to get the list of roles and their folder paths. Determine which workspace(s) the session touched based on the work done.
+
+If a session spanned multiple workspaces, update each relevant log.
+
+---
+
+## Step 2: Scan for Completed Tasks
+
+**Who:** Claude
+
+Read all `Tasks.md` files (one per role from workspace-config.md). Look for any items marked `- [x]` that are still in the **Current** section.
+
+For each one found:
+
+1. Move it from **Current** to **Completed** in that `Tasks.md` file
+2. Append a timestamped entry to `task-log.md` in the workspace root:
+   ```
+   - [YYYY-MM-DD] (Role) Completed: Task description
+   ```
+3. Report what was processed (task name + role)
+
+---
+
+## Step 3: Read the Current Log
+
+**Who:** Claude
+
+Read the existing `session-log.md` file in the relevant workspace(s). This provides continuity — Claude can see what was logged in previous sessions and build on it coherently.
+
+---
+
+## Step 4: Write the Session Entry
+
+**Who:** Claude
+
+Append a new entry to the top of the log file (newest entries first) using this format:
+
+```markdown
+## YYYY-MM-DD — [Brief session label]
+
+**What was worked on:**
+- [Concrete descriptions of tasks completed or advanced]
+
+**Decisions made:**
+- [Decision]: [Reasoning in one sentence]
+
+**What changed:**
+- [Files created, modified, or deleted]
+- [Strategies or approaches that shifted]
+
+**Open items:**
+- [What's in progress, blocked, or queued for next session]
+
+**Lessons / notes:** *(only if something worth remembering emerged)*
+- [Insight, mistake caught, pattern noticed]
+
+---
+```
+
+### Writing rules:
+
+- **Be specific, not vague.** "Drafted outreach email for Prospect X using pain-point angle" — not "Worked on outreach."
+- **Decisions need reasoning.** The *why* is what makes the log useful later.
+- **Open items are mandatory.** Every session either finishes something or leaves something in progress.
+- **Lessons are optional but high-value.** Only include when something genuinely worth remembering surfaced.
+- **Keep entries tight.** Each bullet should be 1-2 sentences max.
+
+---
+
+## Step 5: Flag Shared Reference Updates
+
+**Who:** Claude
+
+After writing the session entry, check whether anything from the session should update a shared reference file (brain.md, role CLAUDE.md files, etc.).
+
+If updates are needed, tell the user what should change and where. Don't silently modify shared references.
+
+---
+
+## Step 6: Confirm
+
+**Who:** Claude
+
+Show a brief summary of what was logged and any shared reference updates flagged. One or two sentences, not a recap of the full entry.
+
+---
+
+## Step 7: Update Heartbeat State
+
+**Who:** Claude
+
+Update the workspace heartbeat so the next session has an accurate baseline:
+
+1. Scan `workflows/` for current files on disk
+2. Overwrite `{{WORKSPACE_ROOT}}/.workspace-heartbeat.md` with the current file list and today's date
+
+---
+
+## Quick Reference
+
+| Step | Who | What happens |
+|------|-----|-------------|
+| 1. Identify workspace | Claude | Determine which log(s) to update |
+| 2. Scan for completed tasks | Claude | Process any checked-off items |
+| 3. Read current log | Claude | Get continuity from previous entries |
+| 4. Write entry | Claude | Append structured session summary |
+| 5. Flag shared updates | Claude | Check if any reference files need changes |
+| 6. Confirm | Claude | Brief confirmation |
+| 7. Update heartbeat state | Claude | Overwrite heartbeat with current file lists |
+
+---
+
+## Workflow Notes
+
+- **Newest entries go at the top.** Most recent context matters most.
+- **One entry per session.** Don't merge multiple sessions even on the same day.
+- **If the session was purely exploratory** (research, reading, no decisions), still log it.
+- **Log size management.** When a log exceeds ~100 entries, archive older entries to `{role-folder}/session-log-archive.md` and keep the last 30 in the active log.

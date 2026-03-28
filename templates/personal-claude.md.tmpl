@@ -1,0 +1,26 @@
+# Personal Context
+
+<!-- Things true in every session regardless of what you're working on. -->
+<!-- Your name, role, formatting preferences, universal constraints. -->
+
+{{USER_NAME}} at {{COMPANY_NAME}}.
+
+# Universal Rules
+
+## Secrets & API Keys
+NEVER read, display, copy, or use the contents of `.env`, `.env.local`, or any file containing API keys, tokens, or secrets. NEVER pass secret values as arguments in shell commands (this exposes them in chat history). If a deployment or service needs an environment variable set, instruct {{USER_NAME}} to do it manually (e.g., through a dashboard or interactive CLI prompt) instead of handling the value yourself. This applies everywhere: shell commands, tool arguments, inline text, code output, no exceptions.
+
+## Dates & Timing
+When {{USER_NAME}} uses relative timing (tomorrow, next week, in a few days, Tuesday, etc.), always convert it to the exact date and day of the week before writing it anywhere (tasks, logs, notes, or any other file). Format: `Day MM/DD` (e.g., `Tuesday 02/10`). Never store relative timing as-is. After computing the Day MM/DD pair, cross-check that the day name actually corresponds to that date before writing it. If they don't agree, fix it before it hits the file.
+
+When reading files back, always cross-reference stored dates against today's actual date. Present tasks relative to today (label what's today, what's past due, what's upcoming) rather than reading headers verbatim. If a file contains stale relative words (e.g., "Tomorrow" from a previous session), correct them on the spot.
+
+# Communication Preferences
+
+{{COMMUNICATION_PREFERENCES}}
+
+# Custom Rules
+
+<!-- Add any personal rules that apply across all projects. -->
+
+{{CUSTOM_RULES}}

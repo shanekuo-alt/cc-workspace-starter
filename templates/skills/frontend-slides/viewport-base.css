@@ -1,0 +1,304 @@
+/* ===========================================
+   VIEWPORT FITTING: MANDATORY BASE STYLES
+   Include this ENTIRE file in every presentation.
+   These styles ensure slides fit exactly in the viewport.
+   =========================================== */
+
+/* 1. Lock html/body to viewport */
+html, body {
+    height: 100%;
+    overflow-x: hidden;
+}
+
+html {
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+}
+
+/* 2. Each slide = exact viewport height */
+.slide {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh; /* Dynamic viewport height for mobile browsers */
+    overflow: hidden; /* CRITICAL: Prevent ANY overflow at slide level */
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+/* 3. Content container with SAFE centering
+   CRITICAL: Never use justify-content: center + overflow: hidden together.
+   On mobile, when content exceeds viewport height, flex centering clips
+   content symmetrically from top AND bottom, making it completely invisible.
+   Use 'safe center' which falls back to start when content overflows.
+   Use overflow-y: auto (not hidden) so content can scroll within a slide. */
+.slide-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: safe center; /* 'safe' prevents top-clipping on overflow */
+    max-height: 100%;
+    overflow-y: auto; /* Allow scroll within slide for dense content */
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; /* Hide scrollbar (Firefox) */
+    padding: var(--slide-padding);
+}
+/* Hide scrollbar (Chrome/Safari) */
+.slide-content::-webkit-scrollbar { display: none; }
+
+/* 4. ALL typography uses clamp() for responsive scaling */
+:root {
+    /* Titles scale from mobile to desktop */
+    --title-size: clamp(1.5rem, 5vw, 4rem);
+    --h2-size: clamp(1.25rem, 3.5vw, 2.5rem);
+    --h3-size: clamp(1rem, 2.5vw, 1.75rem);
+
+    /* Body text */
+    --body-size: clamp(0.75rem, 1.5vw, 1.125rem);
+    --small-size: clamp(0.65rem, 1vw, 0.875rem);
+
+    /* Spacing scales with viewport */
+    --slide-padding: clamp(1rem, 4vw, 4rem);
+    --content-gap: clamp(0.5rem, 2vw, 2rem);
+    --element-gap: clamp(0.25rem, 1vw, 1rem);
+}
+
+/* 5. Cards/containers use viewport-relative max sizes */
+.card, .container, .content-box {
+    max-width: min(90vw, 1000px);
+    max-height: min(80vh, 700px);
+}
+
+/* 6. Lists auto-scale with viewport */
+.feature-list, .bullet-list {
+    gap: clamp(0.4rem, 1vh, 1rem);
+}
+
+.feature-list li, .bullet-list li {
+    font-size: var(--body-size);
+    line-height: 1.4;
+}
+
+/* 7. Grids adapt to available space */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    gap: clamp(0.5rem, 1.5vw, 1rem);
+}
+
+/* 8. Images constrained to viewport */
+img, .image-container {
+    max-width: 100%;
+    max-height: min(50vh, 400px);
+    object-fit: contain;
+}
+
+/* ===========================================
+   RESPONSIVE BREAKPOINTS
+   Aggressive scaling for smaller viewports
+   =========================================== */
+
+/* Short viewports (< 700px height) */
+@media (max-height: 700px) {
+    :root {
+        --slide-padding: clamp(0.75rem, 3vw, 2rem);
+        --content-gap: clamp(0.4rem, 1.5vw, 1rem);
+        --title-size: clamp(1.25rem, 4.5vw, 2.5rem);
+        --h2-size: clamp(1rem, 3vw, 1.75rem);
+    }
+}
+
+/* Very short viewports (< 600px height) */
+@media (max-height: 600px) {
+    :root {
+        --slide-padding: clamp(0.5rem, 2.5vw, 1.5rem);
+        --content-gap: clamp(0.3rem, 1vw, 0.75rem);
+        --title-size: clamp(1.1rem, 4vw, 2rem);
+        --body-size: clamp(0.7rem, 1.2vw, 0.95rem);
+    }
+
+    /* Hide non-essential elements */
+    .nav-dots, .keyboard-hint, .decorative {
+        display: none;
+    }
+}
+
+/* Extremely short (landscape phones, < 500px height) */
+@media (max-height: 500px) {
+    :root {
+        --slide-padding: clamp(0.4rem, 2vw, 1rem);
+        --title-size: clamp(1rem, 3.5vw, 1.5rem);
+        --h2-size: clamp(0.9rem, 2.5vw, 1.25rem);
+        --body-size: clamp(0.65rem, 1vw, 0.85rem);
+    }
+}
+
+/* ===========================================
+   MOBILE WIDTH BREAKPOINTS
+   These handle the real-world mobile failures:
+   layouts not collapsing, text overflowing,
+   decorative elements causing horizontal scroll
+   =========================================== */
+
+/* Tablet and below (< 768px width) */
+@media (max-width: 768px) {
+    /* Force multi-column flex layouts to stack */
+    .flex-row, .split-layout, .two-col, .side-by-side {
+        flex-direction: column !important;
+    }
+
+    /* Constrain grids to 2 columns max */
+    .grid {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    }
+
+    /* Charts and data viz: constrain width */
+    svg:not(.icon) {
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* Tables: enable horizontal scroll on wrapper, not page */
+    .table-wrapper, .data-table-container {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        max-width: 100vw;
+    }
+}
+
+/* Narrow viewports / phones (< 600px width) */
+@media (max-width: 600px) {
+    :root {
+        --title-size: clamp(1.25rem, 7vw, 2.5rem);
+        --h2-size: clamp(1.1rem, 5vw, 1.75rem);
+        --h3-size: clamp(0.95rem, 4vw, 1.25rem);
+        --body-size: clamp(0.875rem, 3.5vw, 1rem);
+        --small-size: clamp(0.75rem, 3vw, 0.875rem);
+        --slide-padding: clamp(0.75rem, 4vw, 1.5rem);
+        --content-gap: clamp(0.5rem, 2vw, 1rem);
+    }
+
+    /* Stack ALL grids to single column */
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Hide decorative elements that cause overflow */
+    .decorative, .bg-shape, .accent-line, .floating-element {
+        display: none !important;
+    }
+
+    /* Chart legends: stack below chart */
+    .chart-legend, .legend {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    /* Interactive tabs: horizontal scroll within container */
+    .tab-bar, .tab-nav {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        flex-wrap: nowrap;
+        scrollbar-width: none;
+    }
+    .tab-bar::-webkit-scrollbar, .tab-nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* Ensure touch targets are large enough */
+    button, .nav-dot, .tab, [role="button"], a.cta {
+        min-height: 44px;
+        min-width: 44px;
+    }
+
+    /* Horizontal timelines: convert to vertical */
+    .timeline.horizontal {
+        flex-direction: column;
+    }
+}
+
+/* Small phones (< 400px width, e.g. iPhone SE) */
+@media (max-width: 400px) {
+    :root {
+        --title-size: clamp(1.1rem, 6.5vw, 2rem);
+        --h2-size: clamp(1rem, 5vw, 1.5rem);
+        --body-size: clamp(0.8rem, 3.5vw, 0.95rem);
+        --slide-padding: clamp(0.5rem, 3vw, 1rem);
+    }
+
+    /* Images need tighter constraints */
+    img, .image-container {
+        max-height: min(35vh, 250px);
+    }
+
+    /* Stats/metrics: force single column */
+    .stats-row, .metrics, .stat-grid {
+        display: flex;
+        flex-direction: column;
+        gap: var(--element-gap);
+    }
+}
+
+/* ===========================================
+   MOBILE ANIMATION KILL SWITCH
+   The .reveal pattern (opacity: 0 until IntersectionObserver
+   adds .visible) is the #1 cause of blank slides on mobile.
+   Mobile Safari's IntersectionObserver frequently fails to
+   fire with scroll-snap, leaving all content at opacity: 0.
+   This rule makes all content immediately visible on mobile.
+   =========================================== */
+@media (max-width: 768px) {
+    .reveal, .reveal-left, .reveal-scale, .reveal-blur {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+
+    /* Start content from top on mobile (centering clips overflow) */
+    .slide-content {
+        justify-content: flex-start;
+        padding-top: clamp(1.5rem, 4vh, 3rem);
+    }
+}
+
+/* JS timeout fallback class: if observer fails on ANY device,
+   body gets .loaded after 1.5s, forcing all content visible.
+   Include this JS in every presentation:
+   setTimeout(() => { document.body.classList.add('loaded'); }, 1500); */
+.loaded .reveal,
+.loaded .reveal-left,
+.loaded .reveal-scale,
+.loaded .reveal-blur {
+    opacity: 1;
+    transform: none;
+}
+
+/* ===========================================
+   TOUCH DEVICE SUPPORT
+   Handle hover-dependent interactions
+   =========================================== */
+@media (hover: none) {
+    /* Make hover-revealed content visible by default on touch */
+    .hover-reveal, .tooltip-content {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+}
+
+/* ===========================================
+   REDUCED MOTION
+   Respect user preferences
+   =========================================== */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.2s !important;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+}

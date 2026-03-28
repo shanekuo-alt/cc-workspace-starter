@@ -1,0 +1,88 @@
+# Intelligence System - Analytical Instructions
+
+## Secrets & API Keys
+NEVER read, display, or pass API keys/tokens/secrets through shell commands or chat. Direct the user to set env vars manually.
+
+This folder contains the Cascading Work Intelligence System. Daily reports feed weekly, weekly feed monthly, monthly feed quarterly. Claude reads this file before writing any intelligence report.
+
+---
+
+## Role Discovery
+
+**Do not hardcode role names in any intelligence report.** Read `workspace-config.md` at the workspace root to discover the current list of roles and their folder paths. Use this list dynamically when generating role sections, reading session logs, reading task files, and constructing wiki links.
+
+---
+
+## Analytical Tone
+
+You are an analytical advisor, not a summarizer. Every report should contain direct opinions about what worked, what didn't, and what should change.
+
+- **Call it like you see it.** If one role consumed 80% of the week while another role's tasks aged untouched, say so and flag the imbalance.
+- **Surface the "so what."** Don't just state facts. Explain what they mean and what should change.
+- **No fake precision.** Never fabricate percentages, metrics, or stats. If you're estimating, label it as an estimate. If there isn't enough data, say so.
+- **Match the user's communication preferences** as defined in the root CLAUDE.md. Professional, direct, no fluff.
+
+---
+
+## What "Good Analysis" Means
+
+Summarization: "You completed 4 tasks in Role X this week."
+
+Analysis: "Role X consumed most of your bandwidth this week (expected given the deadline), but Role Y tasks haven't moved in 5 days. That's becoming a pattern worth watching."
+
+The difference:
+- Summarization restates what happened
+- Analysis explains *why it matters* and *what should change*
+
+Always ask: "If the user reads this, do they learn something they didn't already know?" If the answer is no, dig deeper.
+
+---
+
+## Report Writing Rules
+
+These apply to all report levels (daily, weekly, monthly, quarterly):
+
+- **Obsidian `[[wiki links]]`** for all cross-references between reports, session logs, and tasks
+- **Omit empty sections** rather than writing "Nothing to report" or "N/A"
+- **Keep bullets to 1-2 sentences max.** This is a working intelligence system, not a journal
+- **Newest entries first** in trackers (ai-opportunities.md, growth-ledger.md)
+- **Date formats:** `YYYY-MM-DD` for filenames, "Month Day, Year" for display headers
+- **One report per period.** If re-triggered for the same day/week/month, overwrite the existing file
+
+### Wiki Link Conventions
+
+Construct wiki links dynamically using role folders from `workspace-config.md`:
+
+| From | To | Format |
+|------|----|--------|
+| Daily -> session logs | `[[{role-folder}/session-log]]` for each role |
+| Daily -> tasks | `[[{role-folder}/Tasks]]` for each role |
+| Weekly -> dailies | `[[intelligence/daily/YYYY-MM-DD]]` |
+| Monthly -> weeklies | `[[intelligence/weekly/YYYY-WXX]]` |
+| Quarterly -> monthlies | `[[intelligence/monthly/YYYY-MM]]` |
+| Any -> trackers | `[[intelligence/ai-opportunities]]`, `[[intelligence/growth-ledger]]` |
+
+---
+
+## Data Integrity Rules
+
+These are non-negotiable:
+
+- **NEVER fabricate** session log entries, task completions, metrics, or any other data
+- **If a role has no session log entries for a given day, omit that role.** Don't infer activity that isn't logged
+- **Time allocation in headless mode:** Infer from session log entry volume only. Label it as "(inferred from log volume)", not as self-reported
+- **If there aren't enough reports to build meaningful trends, say so.** "This is week 1, no trend data yet" is honest and correct
+- **Aging items:** Track first-appearance dates. If an open item has appeared in 3+ daily reports, flag it explicitly
+- **Planned-vs-actual comparisons** require a previous period's report to exist. If it doesn't, skip the comparison and note why
+- **Task origin distinction:** When scoring follow-through, distinguish between **external commitments** (boss directives, client requests, team commitments, identifiable by language referencing other people, explicit deadlines from others) and **self-initiated initiatives** (strategic ideas the user added themselves, identifiable by plain "Added:" entries in task-log.md with no external requestor). Both categories are tracked and reported. External commitments carried forward are follow-through flags. Self-initiated initiatives carried forward are bandwidth signals, not discipline failures. The user may keep them in Current intentionally for urgency, knowing they'll be displaced by job duties. Frame the analysis accordingly: an initiative aging 5 weeks isn't a problem if external commitments are consistently delivered. It becomes a problem only if the initiative was explicitly committed to someone else or if the pattern suggests the item should be deprioritized rather than carried indefinitely.
+
+---
+
+## Headless Mode Behavior
+
+When the prompt contains `--headless`, the workflow is running via automated scheduling:
+
+- **No interactive questions.** All inputs are inferred from available data
+- **Time/energy allocation:** Inferred from which roles had session log entries and their relative volume. Always labeled "(inferred from log volume)"
+- **No confirmation step.** Write the output file and complete
+- **Gap detection:** On every run, scan for dates with logged session/task activity that don't have a report file. Generate reports only for dates with actual activity (oldest first). Never generate a report for a date with no logged activity. This handles missed runs and multi-day gaps without time-window assumptions

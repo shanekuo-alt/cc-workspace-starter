@@ -1,0 +1,178 @@
+# Monthly Intelligence Workflow
+
+Generates a monthly trend analysis by synthesizing weekly reports into role performance, friction themes, AI integration progress, growth assessment, and forward-looking priorities.
+
+---
+
+## How to Use This Workflow
+
+**Trigger phrases:**
+
+- **"monthly intelligence"**
+- **"monthly report"**
+- **"monthly intel"**
+
+**Headless mode:** When the prompt contains `--headless`, runs fully autonomous. No interactive questions.
+
+---
+
+## Step 1: Read Analytical Instructions
+
+**Who:** Claude
+
+Read `intelligence/CLAUDE.md` for tone, writing rules, data integrity rules, and wiki link conventions.
+
+---
+
+## Step 2: Determine Month
+
+**Who:** Claude
+
+Use the current or specified month. Format: `YYYY-MM` for filename, "Month Year" for report header.
+
+If triggered on the 1st of the month (automated), generate the report for the **previous** month.
+
+---
+
+## Step 3: Read Source Data
+
+**Who:** Claude
+
+Read `workspace-config.md` to discover all roles and their folder paths. Then read:
+
+- All weekly reports from that month in `intelligence/weekly/`
+- `intelligence/ai-opportunities.md` (full)
+- `intelligence/growth-ledger.md` (full)
+- All role `session-log.md` files (full month scan, needed for pattern identification that weekly reports might have missed)
+- Previous month's report from `intelligence/monthly/` (for month-over-month comparison, if it exists)
+
+**Edge case:** If fewer than 4 weekly reports exist (early months or short months), note the data gap and work with whatever's available.
+
+---
+
+## Step 4: Generate Monthly Report
+
+**Who:** Claude
+
+Write to `intelligence/monthly/YYYY-MM.md` using this template. All role sections are generated dynamically from `workspace-config.md`:
+
+```markdown
+# Monthly Intelligence - [Month Year]
+
+## Month Narrative
+[3-5 sentences: what defined this month. Major shifts, breakthroughs, or stalls.]
+
+## Role Performance
+<!-- Generate one subsection per active role. Omit roles with no activity for the month. -->
+### [Role Name]
+- **Key outcomes:** [what shipped, what advanced, what stalled]
+- **Progress trajectory:** [is output quality improving? Evidence?]
+- **Process maturity:** [which workflows got used, refined, or ignored?]
+
+## Trend Analysis
+### Time Allocation Over 4 Weeks
+- [Week-over-week role split. Is the balance intentional or drift?]
+
+### Friction Themes
+- [Recurring weekly friction consolidated into root causes]
+- [Which ones were resolved? Which are becoming chronic?]
+
+### Decision Patterns
+- [Types of decisions made frequently. Are they getting faster/better?]
+- [Any decision regrets with visible consequences this month?]
+
+### Follow-Through Reliability
+- [Monthly completion rate. Aging items that have persisted >2 weeks.]
+
+## AI Integration Progress
+- **Opportunities identified this month:** [count, categories]
+- **Opportunities acted on:** [what was implemented or tested]
+- **Triage results:** [Top 3 from this month's ai-opportunities triage. What was prioritized, what was deferred, what was archived]
+- **Previous triage follow-through:** [Did last month's top 3 get implemented? If not, why?]
+- **Impact of existing AI integrations:** [is the tooling saving time? Where?]
+- **Next AI priority:** [the single highest-leverage automation to pursue next month]
+
+## Growth Assessment
+- **Skills advancing:** [evidence-based, not aspirational]
+- **Skills plateauing:** [things you're doing but not getting better at]
+- **Learning gaps:** [things you should know for your role but don't yet]
+- **Mentor/resource needs:** [what would accelerate growth right now?]
+
+## Process & System Health
+- **Workflows used this month:** [which ones, how often, any refinements]
+- **Knowledge base growth:** [new references, context docs, or templates created]
+- **System friction:** [is the workspace/tooling itself causing any drag?]
+
+## Next Month Focus
+- **Top 3 priorities by role**
+- **One process to improve**
+- **One skill to deliberately practice**
+- **One AI integration to implement or test**
+```
+
+---
+
+## Step 5: Update Trackers
+
+**Who:** Claude
+
+- Consolidate `intelligence/ai-opportunities.md` (merge duplicates, update statuses, archive abandoned items)
+- **Triage ai-opportunities:** Force-rank the top 3 opportunities by impact x feasibility. Write a `## Monthly Triage - [Month Year]` section at the top of `ai-opportunities.md` (below the header, above the entries) with this format:
+  ```markdown
+  ## Monthly Triage - [Month Year]
+
+  **This month, implement these:**
+  1. [Opportunity name] - [Why now, what's the first step]
+  2. [Opportunity name] - [Why now, what's the first step]
+  3. [Opportunity name] - [Why now, what's the first step]
+
+  **Deliberately deferred:** [List items reviewed and consciously postponed, with one-line reasoning each]
+
+  **Archived:** [Items moved to abandoned status this month, with reasoning]
+  ```
+  The triage section is overwritten each month. It's always the current month's directive, not a history. Previous triages are captured in the monthly report itself.
+- **Growth ledger feedback loop:** Check whether previous month's "growth actions" from the growth ledger were actually practiced this month. If not, flag them in the monthly report's Growth Assessment section.
+- Consolidate `intelligence/growth-ledger.md` (update skill levels based on month's evidence, add new skills)
+
+---
+
+## Step 6: Confirm
+
+**Who:** Claude
+
+**If interactive:** Show the user a summary of key monthly findings and the recommended focus for next month.
+
+**If headless:** Skip this step.
+
+---
+
+## Writing Rules
+
+- **This is the trend-identification layer.** Patterns that aren't visible at the daily or weekly scale should surface here.
+- **Time allocation trend must show week-over-week trajectory,** not just a single number. Show the arc.
+- **Friction themes: consolidate.** "I keep getting blocked on X" at the weekly level becomes "The root cause is Y" at the monthly level.
+- **Growth Assessment must be evidence-based.** Cite specific session log entries or weekly report observations. "Skills advancing" means you can point to concrete evidence, not just activity.
+- **"Next Month Focus" items must be concrete and actionable,** not aspirational. "Practice auto-layout on the next client project" instead of "Get better at design."
+- **If data is thin** (first month, fewer than 4 weeklies), acknowledge it. Partial analysis is honest; fabricated trends are not.
+
+---
+
+## Quick Reference
+
+| Step | Who | What |
+|------|-----|------|
+| 1 | Claude | Read `intelligence/CLAUDE.md` |
+| 2 | Claude | Determine month (previous month if run on the 1st) |
+| 3 | Claude | Read weeklies, session logs (month scan), trackers, prev monthly |
+| 4 | Claude | Write monthly report to `intelligence/monthly/YYYY-MM.md` |
+| 5 | Claude | Consolidate `ai-opportunities.md` and `growth-ledger.md`, triage top 3 |
+| 6 | Claude | Confirm (interactive only) |
+
+---
+
+## Workflow Notes
+
+- **Can be triggered manually** anytime for the current or any past month.
+- **When automated, generates for the previous month** (run on March 1st generates the February report).
+- **One report per month.** If triggered twice for the same month, overwrite the existing file.
+- **This is the first level where strategic patterns emerge.** Dailies are tactical, weeklies surface patterns, monthlies identify trends.

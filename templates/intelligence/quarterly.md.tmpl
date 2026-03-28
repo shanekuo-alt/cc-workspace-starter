@@ -1,0 +1,178 @@
+# Quarterly Intelligence Workflow
+
+Generates a strategic quarterly analysis that synthesizes monthly reports into role evolution, cross-role insights, AI integration roadmap, growth trajectory, and actionable recommendations. This is the highest level of the intelligence cascade.
+
+**Manual only, no automation.** Quarterly reports are strategic and benefit from the user being in the loop.
+
+---
+
+## How to Use This Workflow
+
+**Trigger phrases:**
+
+- **"quarterly intelligence"**
+- **"quarterly report"**
+- **"quarterly review"**
+
+**No headless mode.** This workflow is always interactive. Strategic analysis requires discussion.
+
+---
+
+## Step 1: Read Analytical Instructions
+
+**Who:** Claude
+
+Read `intelligence/CLAUDE.md` for tone, writing rules, data integrity rules, and wiki link conventions.
+
+---
+
+## Step 2: Determine Quarter
+
+**Who:** Claude
+
+Current or specified quarter. Format: `YYYY-QX` for filename.
+
+Quarter boundaries: Q1 = Jan-Mar, Q2 = Apr-Jun, Q3 = Jul-Sep, Q4 = Oct-Dec.
+
+---
+
+## Step 3: Read Source Data
+
+**Who:** Claude
+
+Read `workspace-config.md` to discover all roles and their folder paths. Then read:
+
+- All 3 monthly reports from the quarter in `intelligence/monthly/`
+- `intelligence/ai-opportunities.md` (full)
+- `intelligence/growth-ledger.md` (full)
+- Root CLAUDE.md (check if workspace instructions need updating based on how work patterns have evolved)
+
+---
+
+## Step 4: Pre-Generation Discussion
+
+**Who:** Claude + User
+
+Before generating the report, surface the top 3-5 findings from the quarter's data and discuss:
+
+- What do the trends suggest about role balance and priorities?
+- Any strategic shifts the user is considering that the data should reflect?
+- Anything the data doesn't capture that should factor into the analysis?
+
+This step is unique to quarterly. It doesn't exist in daily, weekly, or monthly workflows because those are tactical. Quarterly is strategic.
+
+---
+
+## Step 5: Generate Quarterly Report
+
+**Who:** Claude
+
+Write to `intelligence/quarterly/YYYY-QX.md` using this template. All role sections are generated dynamically from `workspace-config.md`:
+
+```markdown
+# Quarterly Intelligence - [Q1/Q2/Q3/Q4 Year]
+
+## Quarter Narrative
+[Half-page strategic summary. What changed about how you work, what you're capable of, and where you're heading.]
+
+## Strategic Role Analysis
+<!-- Generate one subsection per active role. Omit roles with no meaningful activity across the quarter. -->
+### [Role Name]
+- **3-month trajectory:** [growing, stable, shrinking? Why?]
+- **Key patterns:** [what types of work dominated, what got neglected]
+- **Capability evolution:** [what can you do now that you couldn't 3 months ago?]
+- **Process maturity:** [how has your approach to this role's work changed?]
+
+## Cross-Role Strategic Insights
+- **Role synergies that emerged:** [where did wearing multiple hats create unique advantage?]
+- **Role conflicts that cost time:** [where did context-switching or competing priorities hurt?]
+- **Optimal role balance recommendation:** [based on 3 months of data, what should the split be?]
+
+## AI Integration Roadmap
+- **Implemented this quarter:** [what's live and working]
+- **Impact measurement:** [time saved, quality improved, new capabilities unlocked]
+- **Failed experiments:** [what was tried and abandoned, and why]
+- **Next quarter AI priorities:** [ranked list with expected impact]
+- **Emerging tools/capabilities:** [new AI tools or features worth exploring]
+
+## Growth Trajectory
+- **Quarter-over-quarter skill comparison:** [what's measurably better vs. 3 months ago]
+- **Biggest growth moments:** [the 2-3 experiences that taught you the most]
+- **Blind spots identified:** [things you weren't tracking that you should be]
+- **Professional development plan:** [specific actions for next quarter]
+
+## Process & System Evolution
+- **What workflows were created, refined, or deprecated?**
+- **Workspace structure changes needed?**
+- **CLAUDE.md updates recommended?** [If the way you work has changed, your instructions should too]
+
+## Strategic Recommendations
+- [3-5 specific, actionable recommendations for next quarter]
+- [Each tied to evidence from this quarter's data]
+```
+
+---
+
+## Step 6: Update Trackers
+
+**Who:** Claude
+
+Major tracker consolidation:
+- `intelligence/ai-opportunities.md`: archive abandoned items, promote tested items, reassess statuses
+- `intelligence/growth-ledger.md`: reassess all skill levels with the quarter's evidence
+
+---
+
+## Step 7: Recommend CLAUDE.md Updates
+
+**Who:** Claude
+
+If the quarterly analysis reveals that how the user works has changed significantly, recommend specific updates to:
+- Root CLAUDE.md
+- Role-specific CLAUDE.md files (for each role folder from workspace-config.md)
+- `intelligence/CLAUDE.md`
+
+**Don't make changes. Present recommendations.** CLAUDE.md updates should be intentional.
+
+---
+
+## Step 8: Confirm
+
+**Who:** Claude
+
+Full summary of quarterly findings and recommendations. This is a conversation, not a file dump. Walk through the key insights and get the user's reaction before finalizing.
+
+---
+
+## Writing Rules
+
+- **This is strategic, not tactical.** Write at the level of "what should change about how you work," not "what happened this week."
+- **Recommendations must be tied to evidence.** Every recommendation in the Strategic Recommendations section should reference specific data from this quarter.
+- **This is the only report that should recommend CLAUDE.md changes.** If how the user works has evolved, their instructions should evolve too, but only after 3 months of evidence.
+- **The AI Integration Roadmap should be forward-looking.** What to prioritize next quarter, based on what worked and what didn't.
+- **Cross-role insights: explicitly name the tradeoffs.** Where does wearing multiple hats help? Where does it hurt? Don't soften the tension.
+- **Growth trajectory must be comparative.** "Better than 3 months ago" needs evidence, not just assertion.
+
+---
+
+## Quick Reference
+
+| Step | Who | What |
+|------|-----|------|
+| 1 | Claude | Read `intelligence/CLAUDE.md` |
+| 2 | Claude | Determine quarter |
+| 3 | Claude | Read monthlies, trackers, root CLAUDE.md |
+| 4 | Claude + User | Pre-generation discussion |
+| 5 | Claude | Write quarterly report to `intelligence/quarterly/YYYY-QX.md` |
+| 6 | Claude | Consolidate trackers |
+| 7 | Claude | Recommend CLAUDE.md updates |
+| 8 | Claude | Full summary and confirmation |
+
+---
+
+## Workflow Notes
+
+- **Manual only.** No automation. Quarterly reports are strategic conversations, not automated outputs.
+- **First quarterly report possible after Month 3** of system usage.
+- **If a month is missing its monthly report,** the quarterly still runs but notes the gap.
+- **This is where the intelligence system pays the biggest dividends.** Three months of daily -> weekly -> monthly data creates enough signal for genuine strategic insight.

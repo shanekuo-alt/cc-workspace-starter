@@ -1,0 +1,231 @@
+# Weekly Intelligence Workflow
+
+Generates a combined meeting-ready weekly update and analytical intelligence report. The update section is designed to be shareable with managers or stakeholders. The analysis section is your private strategic layer.
+
+---
+
+## How to Use This Workflow
+
+**Trigger phrases:**
+
+- **"weekly intelligence"**
+- **"weekly report"**
+- **"weekly intel"**
+- **"weekly update"**
+- **"prep my weekly update"**
+- **"meeting prep"**
+
+**Headless mode:** When the prompt contains `--headless`, runs fully autonomous. No interactive questions.
+
+---
+
+## Step 1: Read Analytical Instructions
+
+**Who:** Claude
+
+Read `intelligence/CLAUDE.md` for tone, writing rules, data integrity rules, and wiki link conventions.
+
+---
+
+## Step 2: Determine Week Range
+
+**Who:** Claude
+
+Calculate the 7-day date range ending today (the day the report is generated).
+
+Use the ISO week number of the day the report runs for the filename: `YYYY-WXX`.
+
+**Header format:** `# Weekly Intelligence - Week XX (Day Mon DD - Day Mon DD)` (date range reflecting the actual 7-day window).
+
+---
+
+## Step 3: Read Source Data
+
+**Who:** Claude
+
+Read `workspace-config.md` to discover all roles and their folder paths. Then read:
+
+- All daily reports within the date range from `intelligence/daily/`
+- `task-log.md`, filter to entries within the 7-day range
+- `{role-folder}/Tasks.md` for each role (full current state)
+- Previous week's weekly report from `intelligence/weekly/` (for planned-vs-actual comparison)
+- `intelligence/ai-opportunities.md` (full)
+- `intelligence/growth-ledger.md` (full)
+
+**Edge case:** If some daily reports are missing within the range, note which days have no daily report. Don't skip the weekly. Generate it with available data and flag the gaps. If no daily reports exist at all, fall back to reading raw session logs and task-log.md directly.
+
+---
+
+## Step 4: Generate Weekly Report
+
+**Who:** Claude
+
+Write to `intelligence/weekly/YYYY-WXX.md` using this template. All role sections are generated dynamically from `workspace-config.md`:
+
+```markdown
+# Weekly Intelligence - Week XX (Day Mon DD - Day Mon DD)
+
+---
+
+## Weekly Update
+<!-- Meeting-ready section. Clean, scannable, no analysis. This is what you'd share with a manager or stakeholder. -->
+
+### Completed This Week
+<!-- Generate one subsection per role that had completed tasks. Omit roles with nothing completed. -->
+#### [Role Name]
+- [Task descriptions pulled from task-log.md, last 7 days]
+
+### Planned Next Week
+<!-- Generate one subsection per role that has upcoming tasks. Omit roles with no planned tasks. -->
+#### [Role Name]
+- [Current tasks from Tasks.md]
+
+<!-- Strip checkbox syntax and bold formatting. Clean plain text. -->
+
+---
+
+## Week in Review
+[2-3 sentence narrative: what defined this week across roles]
+
+## Role Breakdown
+<!-- Generate one subsection per active role. Omit inactive roles. -->
+### [Role Name]
+- **Key outcomes:** [major deliverables, meetings, decisions]
+- **Progress trajectory:** [what advanced, what stalled]
+
+## Patterns & Observations
+### Time Allocation Trend
+- [How did role split compare to previous week? Is one role consuming disproportionate time?]
+
+### Recurring Friction
+- [Blockers or friction points that appeared on multiple days. These are systemic, not one-off]
+
+### Decision Quality
+- [Any decisions from earlier this week where the outcome is already visible? What worked, what didn't?]
+
+### Follow-Through Score
+- [Open items resolved vs. carried forward. Items aging >1 week flagged specifically.]
+- [Planned vs. actual: compare last week's "Planned Next Week" against this week's "Completed This Week". What got done, what slipped?]
+- **Split carry-forward by origin:**
+  - **External commitments carried forward:** [Items where someone else requested the work. These are follow-through flags. Name the requestor and how long it's been.]
+  - **Initiatives carried forward:** [Self-initiated strategic items. These are bandwidth signals, not discipline failures. Note aging but frame as "available bandwidth for strategic work" rather than "failed to follow through." Only escalate if an initiative was explicitly promised to someone or has been carried so long it should be consciously deprioritized.]
+
+### Overdue by Choice
+- [Items that have appeared in 3+ consecutive "Planned Next Week" sections without being completed. Split by origin:]
+  - **External:** [Flag these firmly. Someone asked and it hasn't been done. Ask directly what's blocking it.]
+  - **Initiatives:** [Flag these as bandwidth questions, not follow-through failures. Ask: "Is this still a priority, or should it move to a backlog list to stop generating noise?"]
+
+## Cross-Role Connections
+- [Where did work in one role create leverage or conflict for another?]
+- [Are skills from one role transferring to another?]
+
+## AI & Automation Opportunities
+- [Synthesize the week's daily AI signals into concrete candidates]
+- [Flag if a manual process appeared 3+ times this week]
+- **Updated [[intelligence/ai-opportunities]]:** [yes/no, what was added]
+
+## Growth & Skills
+- [Skills practiced this week vs. skills neglected]
+- [Deliberate practice moments vs. just executing]
+- **Updated [[intelligence/growth-ledger]]:** [yes/no, what was added]
+
+## Next Week Setup
+- **Highest-leverage priorities:** [1-3 items that would move the needle most]
+- **Carry-forward items:** [What didn't get done and needs to]
+- **Upcoming deadlines/meetings:** [Pulled from tasks]
+```
+
+---
+
+## Step 5: Generate Weekly Standup
+
+**Who:** Claude
+
+Write a lightweight standup summary to `intelligence/weekly-standup.md` (overwritten each week, always the same file). This serves as a verbal cheat sheet for status meetings.
+
+**Format:**
+
+```markdown
+# Weekly Standup - Week XX
+
+## Done
+<!-- Generate one subsection per role that had completed items. Omit roles with nothing. -->
+### [Role Name]
+- [completed item]
+
+## Next
+<!-- Generate one subsection per role that has upcoming items. Omit roles with nothing. -->
+### [Role Name]
+- [upcoming item]
+
+## Blocked
+<!-- Generate one subsection per role that has blockers. Omit roles with nothing blocked. -->
+### [Role Name]
+- [blocker, or "none"]
+```
+
+**Writing rules:**
+
+- **Top-level grouping is Done / Next / Blocked.** Roles are sub-categories within each.
+- **Bullet points, one item per line.** Scannable in 15 seconds.
+- **Done** pulls from the same completed tasks used in Step 4's "Completed This Week." One bullet per distinct item, keep each bullet short but specific.
+- **Next** pulls from the same upcoming tasks used in Step 4's "Planned Next Week." Prioritize: lead with the highest-leverage items.
+- **Blocked** pulls from any task with a waiting status, dependency, or noted blocker. If nothing is blocked, single bullet with "none."
+- **Omit a role sub-section** if it has no items for that category. Omit an entire top-level section only if no role has items for it.
+- **No formatting beyond what's shown.** No bold, no checkboxes, no links. Plain text only.
+- **Dates are useful.** Include key dates inline so the user can reference timing verbally.
+
+---
+
+## Step 6: Update Trackers
+
+**Who:** Claude
+
+- Synthesize the week's AI signals into `intelligence/ai-opportunities.md` (consolidate patterns, don't just re-append daily items)
+- Update `intelligence/growth-ledger.md` (update skill levels, last-practiced dates, add new skills with evidence)
+
+---
+
+## Step 7: Confirm
+
+**Who:** Claude
+
+**If interactive:** Show the user a brief summary of what was generated and highlight the top 2-3 patterns identified. Mention that the standup file was updated.
+
+**If headless:** Skip this step.
+
+---
+
+## Writing Rules
+
+- **The Weekly Update section (Section 1) must be meeting-ready.** Clean enough to screenshot or copy-paste directly to a manager. No bold formatting, no checkboxes, no wiki links. Plain text only.
+- **Section 2 is where the analytical voice lives.** Direct, opinionated, evidence-based.
+- **Planned-vs-actual comparison is mandatory** when a previous weekly report exists. Name what slipped and why. Don't just list percentages.
+- **Time allocation:** Aggregate from daily self-reported splits (or inferred splits in headless mode). Show the trend, not just this week's number.
+- **3+ times threshold:** If a manual process appeared on 3+ days this week, flag it as an automation candidate.
+- **Aging items:** Items carried forward for >1 week get called out by name with their first-appearance date.
+- **Overdue by Choice escalation:** If an item appears in "Planned Next Week" for 3+ consecutive weeks, it moves to the "Overdue by Choice" section. Split by origin: external commitments get firm follow-through questions. Self-initiated initiatives get bandwidth questions. The goal is conscious choices, not punishment.
+- **Baseline week:** If this is the first weekly report (no previous week to compare against), acknowledge it honestly. No fabricated trends.
+
+---
+
+## Quick Reference
+
+| Step | Who | What |
+|------|-----|------|
+| 1 | Claude | Read `intelligence/CLAUDE.md` |
+| 2 | Claude | Determine week range (7 days ending today) |
+| 3 | Claude | Read dailies, task-log, all role Tasks, prev weekly, trackers |
+| 4 | Claude | Write weekly report (update + analysis) |
+| 5 | Claude | Write standup cheat sheet to `intelligence/weekly-standup.md` |
+| 6 | Claude | Update `ai-opportunities.md` and `growth-ledger.md` |
+| 7 | Claude | Confirm (interactive only) |
+
+---
+
+## Workflow Notes
+
+- **Can be triggered manually** any day of the week.
+- **Graceful degradation:** If no daily reports exist for the week, generates the report from raw session logs and task-log.md directly. The cascade degrades gracefully. It doesn't fail.
+- **One report per week.** If triggered twice in the same week, overwrite the existing file.
+- **The "week" always means the 7 days ending on the day the report runs.**
